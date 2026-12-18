@@ -6,7 +6,9 @@ import { inspectAttr } from 'kimi-plugin-inspect-react'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  // Root base: BrowserRouter deep links (e.g. /canteen/:id) must resolve
+  // built assets from the domain root; './' breaks nested routes on refresh.
+  base: '/',
   plugins: [
     inspectAttr(),
     react(),

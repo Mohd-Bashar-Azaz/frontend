@@ -30,7 +30,6 @@ export interface AuthResponse {
 
 export interface OtpResponse {
   otpSent: boolean;
-  expiresIn: number;
 }
 
 export interface MeResponse {

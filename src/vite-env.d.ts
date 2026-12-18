@@ -2,8 +2,6 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
-  readonly VITE_GEMINI_API_KEY?: string;
-  readonly VITE_GEMINI_MODEL?: string;
   /** Firebase Web SDK config (public values, students only). */
   readonly VITE_FIREBASE_API_KEY?: string;
   readonly VITE_FIREBASE_AUTH_DOMAIN?: string;

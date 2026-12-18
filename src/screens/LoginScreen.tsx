@@ -47,6 +47,10 @@ export default function LoginScreen() {
   // Mobile OTP tab, which is hidden on the student route.
   const isStudentLogin = !isCanteenRoute;
 
+  // The backend OTP flow is development/test-only (production never mounts the
+  // routes), so hide the tab in production builds. Owners use email/password.
+  const otpEnabled = import.meta.env.DEV;
+
   const [loginMethod, setLoginMethod] = useState<LoginMethod>('email');
 
   // Email/Password login
@@ -253,8 +257,8 @@ export default function LoginScreen() {
           </p>
         </motion.div>
 
-        {/* Method Tabs — OTP is owner-only now; students use Firebase email login */}
-        {!isStudentLogin && (
+        {/* Method Tabs — OTP is dev-only and owner-only; students use Firebase email login */}
+        {!isStudentLogin && otpEnabled && (
           <div className="flex bg-card rounded-xl p-1 mb-5">
             <button
               onClick={() => { setLoginMethod('email'); setError(null); }}
@@ -416,7 +420,7 @@ export default function LoginScreen() {
 
           </motion.form>
         )}
-        {loginMethod === 'otp' && (
+        {loginMethod === 'otp' && otpEnabled && (
           <motion.form
             key="otp-form"
             initial={{ opacity: 0, x: 10 }}
@@ -474,7 +478,7 @@ export default function LoginScreen() {
                     maxLength={6}
                     value={otp}
                     onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="Enter 6 digit OTP(123456)"
+                    placeholder="Enter 6 digit OTP"
                     className="flex-1 min-w-0 bg-transparent outline-none text-white text-sm placeholder:text-[#6B6B6B] tracking-[0.28em]"
                   />
                 </div>
